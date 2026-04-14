@@ -1,0 +1,525 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* --- Backgrounds --- */
+  --background: oklch(0.99 0.004 285);
+  --foreground: oklch(0.1 0.018 285);
+
+  /* --- Cards --- */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.1 0.018 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.1 0.018 285);
+
+  /* --- Primary: Gold (#fbd786) --- */
+  --primary: oklch(0.87 0.12 82);
+  --primary-foreground: oklch(0.1 0.018 285);
+
+  /* --- Secondary --- */
+  --secondary: oklch(0.96 0.06 150);
+  --secondary-foreground: oklch(0.2 0.08 150);
+
+  /* --- Muted --- */
+  --muted: oklch(0.94 0.006 280);
+  --muted-foreground: oklch(0.5 0.018 280);
+
+  /* --- Accent: Mint (#c6ffdd) --- */
+  --accent: oklch(0.94 0.09 156);
+  --accent-foreground: oklch(0.1 0.018 285);
+
+  /* --- Destructive --- */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+
+  /* --- Chrome --- */
+  --border: oklch(0.4 0.08 280);
+  --input: oklch(0.92 0.006 280);
+  --ring: oklch(0.68 0.17 292);
+
+  /* --- Charts --- */
+  --chart-1: oklch(0.94 0.09 156);
+  --chart-2: oklch(0.87 0.12 82);
+  --chart-3: oklch(0.67 0.17 20);
+  --chart-4: oklch(0.87 0.1 55);
+  --chart-5: oklch(0.94 0.06 150);
+
+  /* --- Radius --- */
+  --radius: 0.75rem;
+
+  /* --- Sidebar --- */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.1 0.018 285);
+  --sidebar-primary: oklch(0.87 0.12 82);
+  --sidebar-primary-foreground: oklch(0.1 0.018 285);
+  --sidebar-accent: oklch(0.96 0.06 150);
+  --sidebar-accent-foreground: oklch(0.2 0.08 150);
+  --sidebar-border: oklch(0.9 0.008 280);
+  --sidebar-ring: oklch(0.87 0.12 82);
+}
+
+.dark {
+  /* Deep near-black with barely perceptible indigo tint */
+  --background: oklch(0.07 0.005 280);
+  --foreground: oklch(0.97 0 0);
+
+  /* Glass card base */
+  --card: oklch(0.1 0.008 280);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.1 0.008 280);
+  --popover-foreground: oklch(0.97 0 0);
+
+  /* Primary: Gold */
+  --primary: oklch(0.87 0.12 82);
+  --primary-foreground: oklch(0.07 0.005 280);
+
+  --secondary: oklch(0.16 0.01 280);
+  --secondary-foreground: oklch(0.97 0 0);
+
+  --muted: oklch(0.16 0.008 280);
+  --muted-foreground: oklch(0.55 0.012 280);
+
+  --accent: oklch(0.94 0.09 156);
+  --accent-foreground: oklch(0.07 0.005 280);
+
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.97 0 0);
+
+  --border: oklch(0.2 0.012 280);
+  --input: oklch(0.18 0.01 280);
+  --ring: oklch(0.87 0.12 82);
+
+  --sidebar: oklch(0.09 0.007 280);
+  --sidebar-foreground: oklch(0.97 0 0);
+  --sidebar-primary: oklch(0.87 0.12 82);
+  --sidebar-primary-foreground: oklch(0.07 0.005 280);
+  --sidebar-accent: oklch(0.16 0.01 280);
+  --sidebar-accent-foreground: oklch(0.97 0 0);
+  --sidebar-border: oklch(0.2 0.012 280);
+  --sidebar-ring: oklch(0.87 0.12 82);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-display: var(
+    --font-inter-tight,
+    var(--font-outfit, "Inter Tight", "Outfit", sans-serif)
+  );
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  input,
+  textarea,
+  select {
+    color: var(--foreground);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Palette — mint → gold → coral
+   ───────────────────────────────────────────── */
+:root {
+  --dp-mint: #c6ffdd;
+  --dp-gold: #fbd786;
+  --dp-coral: #f7797d;
+  --dp-peach: #f9c79e;
+  --dp-soft-mint: #d4fde9;
+  --dp-deep: #0a1a12;
+}
+
+/* ─────────────────────────────────────────────
+   Hero / display typography helper
+   ───────────────────────────────────────────── */
+.dp-heading {
+  font-family: var(--font-inter-tight, "Inter Tight", sans-serif);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+/* ─────────────────────────────────────────────
+   Project card (DP-style coloured card)
+   ───────────────────────────────────────────── */
+.project-card {
+  border-radius: 1.5rem;
+  transition:
+    transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(251, 215, 134, 0.22);
+}
+
+/* ─────────────────────────────────────────────
+   Marquee scroll
+   ───────────────────────────────────────────── */
+@keyframes dp-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: dp-marquee 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─────────────────────────────────────────────
+   Fade-up entrance animations
+   ───────────────────────────────────────────── */
+@keyframes dp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dp-fade-up {
+  animation: dp-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.dp-delay-1 {
+  animation-delay: 80ms;
+}
+.dp-delay-2 {
+  animation-delay: 180ms;
+}
+.dp-delay-3 {
+  animation-delay: 280ms;
+}
+.dp-delay-4 {
+  animation-delay: 380ms;
+}
+.dp-delay-5 {
+  animation-delay: 480ms;
+}
+
+/* ─────────────────────────────────────────────
+   Brand gradient (mint → gold → coral)
+   ───────────────────────────────────────────── */
+.brand-gradient {
+  background: linear-gradient(135deg, #c6ffdd 0%, #fbd786 50%, #f7797d 100%);
+}
+
+/* ─────────────────────────────────────────────
+   Gradient text utilities
+   ───────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #c6ffdd, #fbd786, #f7797d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-light {
+  background: linear-gradient(
+    135deg,
+    oklch(0.95 0.03 280),
+    oklch(0.8 0.16 295)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-blue {
+  background: linear-gradient(135deg, #b5e0fa, #6aa8e8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────
+   Primary button gradient (mint → gold → coral)
+   ───────────────────────────────────────────── */
+.btn-gradient {
+  background: linear-gradient(135deg, #004a96 0%, #007ac8 50%, #00a0d8 100%);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.dark .btn-gradient {
+  background: linear-gradient(135deg, #b5dff5 0%, #bfcef5 100%);
+  color: #001840;
+}
+.btn-gradient:hover {
+  opacity: 0.88;
+}
+.btn-gradient:active {
+  transform: scale(0.98);
+}
+
+/* Application tracker icons — darker in light mode so they're readable on VOG gradient */
+:root:not(.dark) .tracker-icon {
+  color: #1a5fb4 !important;
+}
+
+/* Application tracker progress bar */
+.tracker-bar {
+  background: linear-gradient(90deg, #1a5fb4, #0e4eb8);
+}
+.dark .tracker-bar {
+  background: linear-gradient(90deg, #b5dff5, #bfcef5);
+}
+
+/* ─────────────────────────────────────────────
+   Card hover glow
+   ───────────────────────────────────────────── */
+.card-hover {
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+.card-hover:hover {
+  border-color: rgba(251, 215, 134, 0.3);
+  box-shadow: 0 8px 30px rgba(251, 215, 134, 0.12);
+}
+
+/* ─────────────────────────────────────────────
+   Glass morphism utilities
+   ───────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.dark .glass {
+  background: oklch(0.12 0.008 280 / 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: oklch(0.24 0.012 280);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 1rem;
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.dark .glass-card {
+  background: oklch(0.12 0.009 280);
+  border-color: oklch(0.22 0.012 280);
+}
+.glass-card:hover {
+  border-color: rgba(251, 215, 134, 0.3);
+  box-shadow: 0 8px 40px rgba(251, 215, 134, 0.1);
+}
+.dark .glass-card:hover {
+  border-color: rgba(100, 180, 255, 0.35);
+  box-shadow: 0 8px 40px rgba(0, 120, 220, 0.15);
+}
+
+/* ─────────────────────────────────────────────
+   Dot grid background
+   ───────────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+:not(.dark) .dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.05) 1px,
+    transparent 1px
+  );
+}
+
+/* ─────────────────────────────────────────────
+   Glow utilities
+   ───────────────────────────────────────────── */
+.glow-gold {
+  box-shadow:
+    0 0 60px rgba(251, 215, 134, 0.28),
+    0 0 120px rgba(251, 215, 134, 0.1);
+}
+.glow-indigo {
+  box-shadow:
+    0 0 60px rgba(99, 102, 241, 0.2),
+    0 0 120px rgba(99, 102, 241, 0.08);
+}
+.glow-violet {
+  box-shadow:
+    0 0 60px rgba(139, 92, 246, 0.18),
+    0 0 120px rgba(139, 92, 246, 0.06);
+}
+
+/* ─────────────────────────────────────────────
+   Themed page gradients
+   Light mode  → Evening Night   (deep navy → bright cyan)
+   Dark mode   → Visions of Grandeur (rich blue → airy cream)
+   ───────────────────────────────────────────── */
+
+/* Visions of Grandeur — light mode */
+.dp-page,
+.page-bg {
+  background: linear-gradient(
+    135deg,
+    #0e4eb8 0%,
+    #2e75cc 40%,
+    #62a8d8 72%,
+    #4a9ed4 100%
+  );
+  min-height: 100vh;
+}
+
+/* Hero always uses white text */
+.dp-page {
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Light mode (VOG): the gradient lightens toward the bottom-right, so add a
+   subtle dark-blue shadow behind white text to keep it crisp & bright. */
+:root:not(.dark) .dp-page {
+  text-shadow: 0 1px 8px rgba(0, 20, 64, 0.5);
+}
+/* Cards use dark text on pastel backgrounds — no shadow needed there */
+:root:not(.dark) .project-card {
+  text-shadow: none;
+}
+
+/* Evening Night — dark mode */
+.dark .dp-page,
+.dark .page-bg {
+  background: linear-gradient(
+    135deg,
+    #000d26 0%,
+    #001e55 30%,
+    #004a96 65%,
+    #0098d0 100%
+  );
+}
+
+/* ─────────────────────────────────────────────
+   Auth pages: dark-glass components
+   (designed for use over Evening Night / VOG gradients)
+   ───────────────────────────────────────────── */
+.glass-night {
+  background: rgba(0, 15, 52, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(120, 180, 255, 0.45);
+}
+
+.glass-card-night {
+  background: rgba(0, 18, 62, 0.7);
+  border: 1px solid rgba(120, 180, 255, 0.42);
+  border-radius: 1rem;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.glass-card-night:hover {
+  border-color: rgba(140, 200, 255, 0.65);
+  box-shadow: 0 8px 40px rgba(0, 120, 220, 0.22);
+}
+
+/* Dark mode variant: slightly lighter border for VOG gradient */
+.dark .glass-night {
+  border-color: rgba(160, 210, 255, 0.35);
+}
+.dark .glass-card-night {
+  border-color: rgba(160, 210, 255, 0.32);
+}
+.dark .glass-card-night:hover {
+  border-color: rgba(180, 220, 255, 0.55);
+}
+
+/* Blue gradient button (replaces old mint→gold→coral btn-gradient on auth pages) */
+.btn-blue {
+  background: linear-gradient(135deg, #004a96 0%, #007ac8 50%, #00a0d8 100%);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.btn-blue:hover {
+  opacity: 0.88;
+}
+.btn-blue:active {
+  transform: scale(0.98);
+}
+
+/* ─────────────────────────────────────────────
+   Dashboard stat card (lavender variant)
+   ───────────────────────────────────────────── */
+.stat-card-lav {
+  border-radius: 1rem;
+  padding: 1.25rem;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.stat-card-lav:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(100, 180, 255, 0.22);
+}
